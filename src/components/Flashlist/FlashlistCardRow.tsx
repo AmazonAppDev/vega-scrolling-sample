@@ -1,10 +1,11 @@
 import React, {memo, useCallback, useRef, useEffect} from 'react';
 import {View} from 'react-native';
-import {FlashList} from '@amazon-devices/shopify__flash-list';
+import {FlashList, FlashListRef} from '@shopify/flash-list';
 import {CardData, CardRowProps} from '../../types';
 import {ROW_CONFIG, FEATURES_CONFIG} from '../../config';
 import {
   flashlistCardKeyExtractor,
+  FlashlistCardSeparator,
   checkIfCardRowDataSame,
 } from '../../utils/listUtils';
 import {CardTitle} from '../CardTitle';
@@ -20,7 +21,7 @@ export const FlashlistCardRow = memo(
     const dispatch = useDispatch();
     const paginationBatchSize = ROW_CONFIG[row.cardType].API_PAGE_SIZE;
 
-    const horizontalRef = useRef<FlashList<CardData>>(null);
+    const horizontalRef = useRef<FlashListRef<CardData>>(null);
     const scrollHorizontally = useCallback((index: number) => {
       if (horizontalRef.current) {
         horizontalRef?.current?.scrollToIndex({
@@ -94,8 +95,8 @@ export const FlashlistCardRow = memo(
           data={
             FEATURES_CONFIG.API_PAGINATION ? cards : ROW_DATA[rowIndex].data
           }
-          estimatedItemSize={ROW_CONFIG[row.cardType].WIDTH}
           keyExtractor={flashlistCardKeyExtractor}
+          ItemSeparatorComponent={FlashlistCardSeparator}
           renderItem={renderCard}
           removeClippedSubviews={true}
           scrollEnabled={false}
