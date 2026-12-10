@@ -1,4 +1,6 @@
 import React from 'react';
+import {View} from 'react-native';
+import {ITEM_PADDING} from '../constants';
 import {CARD_VARIATIONS} from '../components/CardVariations';
 import {CardData, CardProps, CardRowProps, RowData} from '../types';
 import {CARD_ROW_VARIATIONS} from '../components/CardRowVariations';
@@ -22,6 +24,14 @@ export const flashlistCardKeyExtractor = (item: CardData, index: number) => {
 export const flashlistRowKeyExtractor = (item: RowData, index: number) => {
   return `${item.cardType} ROW-${index}`;
 };
+
+// FlashList gap between items, horizontal and vertical.
+export const FlashlistCardSeparator = () => (
+  <View style={{width: ITEM_PADDING}} />
+);
+export const FlashlistRowSeparator = () => (
+  <View style={{height: ITEM_PADDING}} />
+);
 
 export const buildCardRenderer = ({scroll, onFocus}: Partial<CardProps>) => {
   const renderCard = ({item}: {item: CardData; index: number}) => {

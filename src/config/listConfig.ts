@@ -1,5 +1,5 @@
 import {ListType} from '../types';
-import {FlashList, FlashListProps} from '@amazon-devices/shopify__flash-list';
+import {FlashList, FlashListProps} from '@shopify/flash-list';
 import {Carousel, CarouselProps} from '@amazon-devices/vega-carousel';
 import {FlashlistGrid} from '../components/Flashlist/FlashlistGrid';
 import {CarouselGrid} from '../components/Carousel/CarouselGrid';
